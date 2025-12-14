@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manokar S | Full-Stack Developer</title>
+
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --primary: #6366f1;
+      --secondary: #22d3ee;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2933;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--secondary);
+      text-decoration: none;
+    }
+
+    /* ================= Banner / Hero ================= */
+    .banner {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top left, rgba(99,102,241,0.25), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(34,211,238,0.2), transparent 40%);
+    }
+
+    .banner-content {
+      max-width: 1100px;
+      padding: 2rem;
+      display: grid;
+      gap: 2rem;
+    }
+
+    .banner h1 {
+      font-size: clamp(2.8rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .banner h2 {
+      font-size: 1.2rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .banner p {
+      max-width: 600px;
+      color: var(--muted);
+    }
+
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #020617;
+    }
+
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* ================= Layout ================= */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      width: 40px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      display: block;
+      margin-top: 0.5rem;
+    }
+
+    /* ================= Cards ================= */
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ================= Skills ================= */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill {
+      padding: 0.4rem 0.8rem;
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ================= Experience ================= */
+    .job-title { font-weight: 600; }
+    .job-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.6rem; }
+
+    ul { padding-left: 1.1rem; }
+    li { margin-bottom: 0.4rem; color: var(--muted); }
+
+    /* ================= Footer ================= */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* ================= Responsive ================= */
+    @media (min-width: 768px) {
+      .banner-content { grid-template-columns: 1.4fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================= Banner ================= -->
+<section class="banner">
+  <div class="banner-content">
+    <div>
+      <h1>Manokar S</h1>
+      <h2>Full-Stack Developer · MERN / Angular</h2>
+      <p>
+        Results-driven developer with 2+ years of experience building scalable
+        web and desktop applications. Passionate about performance,
+        clean architecture, and modern workflows.
+      </p>
+
+      <div class="banner-actions">
+        <a class="btn btn-primary" href="mailto:manokarsingadurai@gmail.com">Hire Me</a>
+        <a class="btn btn-outline" href="https://github.com/Manokar1" target="_blank">GitHub</a>
+        <a class="btn btn-outline" href="https://linkedin.com/in/manokars" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        📞 +91 9344619384<br />
+        ✉ manokarsingadurai@gmail.com<br /><br />
+        📍 India<br />
+        💼 Full-Stack Developer
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= About ================= -->
+<section class="container">
+  <h3 class="section-title">About Me</h3>
+  <div class="card">
+    Full-stack developer focused on building efficient, user-friendly web and
+    desktop applications. Experienced in delivering high-performance,
+    production-ready solutions across platforms.
+  </div>
+</section>
+
+<!-- ================= Experience ================= -->
+<section class="container">
+  <h3 class="section-title">Experience</h3>
+  <div class="card">
+    <div class="job-title">STEDAXIS — Full-Stack Developer</div>
+    <div class="job-meta">July 2023 – Present</div>
+    <ul>
+      <li>Built scalable apps using React.js, Angular, Node.js, and Django.</li>
+      <li>Designed responsive and accessible UI components.</li>
+      <li>Developed secure RESTful APIs and optimized MongoDB/MySQL.</li>
+      <li>Created desktop automation tools using WPF (C#) and Tkinter.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= Skills ================= -->
+<section class="container">
+  <h3 class="section-title">Skills</h3>
+  <div class="card">
+    <div class="skills">
+      <span class="skill">React.js</span>
+      <span class="skill">Angular</span>
+      <span class="skill">Node.js</span>
+      <span class="skill">Express.js</span>
+      <span class="skill">Django</span>
+      <span class="skill">MongoDB</span>
+      <span class="skill">MySQL</span>
+      <span class="skill">Python</span>
+      <span class="skill">C# (.NET)</span>
+      <span class="skill">PHP</span>
+      <span class="skill">Material UI</span>
+      <span class="skill">Git / GitHub</span>
+      <span class="skill">Razorpay</span>
+      <span class="skill">REST APIs</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Projects ================= -->
+<section class="container">
+  <h3 class="section-title">Projects</h3>
+
+  <div class="card">
+    <strong>Once Upon a Legacy — Photobook Builder</strong><br />
+    <small style="color:var(--muted)">React, Node.js, Express, MongoDB</small>
+    <ul>
+      <li>Drag-and-drop photobook editor with real-time editing.</li>
+      <li>Dynamic page management, collaboration, and auto-save.</li>
+      <li>Integrated Razorpay payments and JWT authentication.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <strong>Material Admin Dashboard</strong><br />
+    <small style="color:var(--muted)">React, Node.js, MongoDB</small>
+    <ul>
+      <li>Modular admin dashboard using React + Material UI.</li>
+      <li>Secure APIs with JWT and role-based access control.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <strong>Football Tournament Management Platform</strong><br />
+    <small style="color:var(--muted)">Angular, Node.js, MongoDB</small>
+    <ul>
+      <li>Responsive platform for tournaments, teams, and results.</li>
+      <li>Admin panels with real-time schedules and secure access.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Manokar S · Full-Stack Developer
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
