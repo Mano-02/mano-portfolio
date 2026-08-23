@@ -3,294 +3,1822 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Manokar S | Full-Stack Developer</title>
 
+  <meta
+    name="description"
+    content="Manokar S - Full-Stack Developer specializing in React, Angular, Node.js, .NET Core, MySQL and MongoDB."
+  />
+
   <style>
+    /* =====================================================
+       ROOT
+    ===================================================== */
+
     :root {
-      --bg: #0b0f19;
-      --card: #111827;
+      --bg: #070b14;
+      --bg-soft: #0b1120;
+      --card: rgba(15, 23, 42, 0.72);
+
       --primary: #6366f1;
-      --secondary: #22d3ee;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --border: #1f2933;
+      --primary-light: #818cf8;
+      --cyan: #22d3ee;
+
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+
+      --border: rgba(148, 163, 184, 0.14);
+
+      --max-width: 1180px;
     }
+
+    /* =====================================================
+       RESET
+    ===================================================== */
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background: var(--bg);
+      font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      background:
+        radial-gradient(
+          circle at 15% 10%,
+          rgba(99, 102, 241, 0.12),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 85% 30%,
+          rgba(34, 211, 238, 0.08),
+          transparent 30%
+        ),
+        var(--bg);
+
       color: var(--text);
       line-height: 1.7;
     }
 
     a {
-      color: var(--secondary);
       text-decoration: none;
+      color: inherit;
     }
 
-    /* ================= Banner / Hero ================= */
-    .banner {
+    ul {
+      list-style: none;
+    }
+
+    /* =====================================================
+       CONTAINER
+    ===================================================== */
+
+    .container {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* =====================================================
+       NAVBAR
+    ===================================================== */
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
-      min-height: 100vh;
+
+      z-index: 100;
+
+      background: rgba(7, 11, 20, 0.72);
+      backdrop-filter: blur(16px);
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: auto;
+
+      height: 72px;
+
+      padding: 0 20px;
+
       display: flex;
       align-items: center;
-      justify-content: center;
-      background:
-        radial-gradient(circle at top left, rgba(99,102,241,0.25), transparent 40%),
-        radial-gradient(circle at bottom right, rgba(34,211,238,0.2), transparent 40%);
+      justify-content: space-between;
     }
 
-    .banner-content {
-      max-width: 1100px;
-      padding: 2rem;
-      display: grid;
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
       gap: 2rem;
     }
 
-    .banner h1 {
-      font-size: clamp(2.8rem, 6vw, 4rem);
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
-
-    .banner h2 {
-      font-size: 1.2rem;
-      color: var(--secondary);
-      font-weight: 500;
-    }
-
-    .banner p {
-      max-width: 600px;
+    .nav-links a {
       color: var(--muted);
+      font-size: 0.9rem;
+      transition: 0.25s;
     }
 
-    .banner-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .btn {
-      padding: 0.75rem 1.4rem;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: all 0.25s ease;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #020617;
-    }
-
-    .btn-primary:hover { opacity: 0.85; }
-
-    .btn-outline {
-      border: 1px solid var(--border);
+    .nav-links a:hover {
       color: var(--text);
     }
 
-    .btn-outline:hover {
-      border-color: var(--secondary);
-      color: var(--secondary);
-    }
-
-    /* ================= Layout ================= */
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 4rem 1.5rem;
-    }
-
-    .section-title {
-      font-size: 1.6rem;
-      margin-bottom: 2rem;
-      font-weight: 700;
-      position: relative;
-    }
-
-    .section-title::after {
-      content: "";
-      width: 40px;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      display: block;
-      margin-top: 0.5rem;
-    }
-
-    /* ================= Cards ================= */
-    .card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+    .nav-contact {
+      padding: 8px 16px;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.6rem;
+      border-radius: 999px;
+    }
+
+    .nav-contact:hover {
+      border-color: var(--cyan);
+      color: var(--cyan) !important;
+    }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+
+    .hero {
+      min-height: 100vh;
+
+      display: flex;
+      align-items: center;
+
+      padding-top: 72px;
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+
+      position: absolute;
+
+      width: 500px;
+      height: 500px;
+
+      top: 10%;
+      left: -200px;
+
+      background: rgba(99, 102, 241, 0.12);
+
+      filter: blur(100px);
+
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: "";
+
+      position: absolute;
+
+      width: 450px;
+      height: 450px;
+
+      bottom: -150px;
+      right: -150px;
+
+      background: rgba(34, 211, 238, 0.08);
+
+      filter: blur(100px);
+
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+
+      gap: 5rem;
+
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding: 7px 13px;
+
+      border: 1px solid var(--border);
+
+      background: rgba(15, 23, 42, 0.5);
+
+      border-radius: 999px;
+
+      color: var(--muted);
+
+      font-size: 0.8rem;
+
       margin-bottom: 1.5rem;
     }
 
-    /* ================= Skills ================= */
-    .skills {
+    .status-dot {
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: #22c55e;
+
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 5.8rem);
+
+      line-height: 1;
+
+      letter-spacing: -4px;
+
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(
+        120deg,
+        var(--primary-light),
+        var(--cyan)
+      );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-role {
+      font-size: 1.3rem;
+
+      color: var(--text-soft);
+
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-description {
+      max-width: 650px;
+
+      color: var(--muted);
+
+      font-size: 1rem;
+    }
+
+    .hero-actions {
       display: flex;
+
       flex-wrap: wrap;
-      gap: 0.6rem;
+
+      gap: 12px;
+
+      margin-top: 2rem;
     }
 
-    .skill {
-      padding: 0.4rem 0.8rem;
-      background: #020617;
+    .btn {
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      padding: 12px 20px;
+
+      border-radius: 10px;
+
+      font-size: 0.9rem;
+
+      font-weight: 600;
+
+      transition: 0.25s;
+    }
+
+    .btn-primary {
+      color: #020617;
+
+      background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--cyan)
+      );
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 10px 30px rgba(99, 102, 241, 0.25);
+    }
+
+    .btn-outline {
       border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.8rem;
-      color: var(--muted);
+
+      color: var(--text-soft);
+
+      background: rgba(15, 23, 42, 0.4);
     }
 
-    /* ================= Experience ================= */
-    .job-title { font-weight: 600; }
-    .job-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .btn-outline:hover {
+      border-color: var(--cyan);
 
-    ul { padding-left: 1.1rem; }
-    li { margin-bottom: 0.4rem; color: var(--muted); }
+      color: var(--cyan);
+    }
 
-    /* ================= Footer ================= */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 1rem;
-      text-align: center;
+    /* =====================================================
+       HERO CARD
+    ===================================================== */
+
+    .hero-card {
+      padding: 1.5rem;
+
+      border: 1px solid var(--border);
+
+      border-radius: 24px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(99, 102, 241, 0.12),
+          rgba(34, 211, 238, 0.04)
+        );
+
+      backdrop-filter: blur(12px);
+
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.25);
+    }
+
+    .code-window {
+      border: 1px solid var(--border);
+
+      border-radius: 16px;
+
+      overflow: hidden;
+
+      background: #020617;
+    }
+
+    .window-header {
+      padding: 12px 15px;
+
+      border-bottom: 1px solid var(--border);
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 7px;
+    }
+
+    .window-dot {
+      width: 9px;
+      height: 9px;
+
+      border-radius: 50%;
+
+      background: #475569;
+    }
+
+    .code {
+      padding: 1.5rem;
+
+      font-family: "SFMono-Regular", Consolas, monospace;
+
+      font-size: 0.78rem;
+
+      color: #94a3b8;
+
+      line-height: 1.9;
+    }
+
+    .code-key {
+      color: #818cf8;
+    }
+
+    .code-value {
+      color: #22d3ee;
+    }
+
+    .code-string {
+      color: #a5b4fc;
+    }
+
+    /* =====================================================
+       SECTION
+    ===================================================== */
+
+    section {
+      scroll-margin-top: 90px;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      color: var(--cyan);
+
+      text-transform: uppercase;
+
+      letter-spacing: 2px;
+
+      font-size: 0.75rem;
+
+      font-weight: 700;
+
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+
+      letter-spacing: -1.5px;
+    }
+
+    .section-description {
       color: var(--muted);
+
+      max-width: 650px;
+
+      margin-top: 0.8rem;
+    }
+
+    /* =====================================================
+       ABOUT
+    ===================================================== */
+
+    .about-grid {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 2rem;
+    }
+
+    .about-card {
+      padding: 2rem;
+
+      border: 1px solid var(--border);
+
+      border-radius: 20px;
+
+      background: var(--card);
+    }
+
+    .about-card p {
+      color: var(--muted);
+
+      margin-bottom: 1rem;
+    }
+
+    .stats {
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 1rem;
+    }
+
+    .stat {
+      padding: 1.5rem;
+
+      border: 1px solid var(--border);
+
+      border-radius: 16px;
+
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+
+      font-weight: 800;
+
+      color: var(--text);
+    }
+
+    .stat-label {
+      color: var(--muted);
+
       font-size: 0.85rem;
     }
 
-    /* ================= Responsive ================= */
-    @media (min-width: 768px) {
-      .banner-content { grid-template-columns: 1.4fr 1fr; }
+    /* =====================================================
+       SKILLS
+    ===================================================== */
+
+    .skills-grid {
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 1rem;
+    }
+
+    .skill-category {
+      padding: 1.5rem;
+
+      border: 1px solid var(--border);
+
+      border-radius: 18px;
+
+      background: var(--card);
+    }
+
+    .skill-category h4 {
+      margin-bottom: 1rem;
+
+      font-size: 1rem;
+    }
+
+    .skill-list {
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 8px;
+    }
+
+    .skill {
+      padding: 6px 11px;
+
+      border-radius: 7px;
+
+      border: 1px solid var(--border);
+
+      background: rgba(2, 6, 23, 0.6);
+
+      color: var(--text-soft);
+
+      font-size: 0.78rem;
+    }
+
+    /* =====================================================
+       EXPERIENCE
+    ===================================================== */
+
+    .timeline {
+      position: relative;
+
+      max-width: 900px;
+    }
+
+    .timeline::before {
+      content: "";
+
+      position: absolute;
+
+      left: 8px;
+
+      top: 10px;
+
+      bottom: 10px;
+
+      width: 1px;
+
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+
+      padding-left: 40px;
+
+      margin-bottom: 3rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+
+      left: 3px;
+
+      top: 7px;
+
+      width: 11px;
+
+      height: 11px;
+
+      border-radius: 50%;
+
+      background: var(--cyan);
+
+      box-shadow: 0 0 15px rgba(34, 211, 238, 0.5);
+    }
+
+    .experience-card {
+      padding: 1.8rem;
+
+      border: 1px solid var(--border);
+
+      border-radius: 18px;
+
+      background: var(--card);
+    }
+
+    .experience-top {
+      display: flex;
+
+      justify-content: space-between;
+
+      gap: 1rem;
+
+      margin-bottom: 1rem;
+    }
+
+    .company {
+      font-size: 1.15rem;
+
+      font-weight: 700;
+    }
+
+    .role {
+      color: var(--cyan);
+
+      font-size: 0.85rem;
+
+      margin-top: 3px;
+    }
+
+    .date {
+      color: var(--muted);
+
+      font-size: 0.8rem;
+
+      white-space: nowrap;
+    }
+
+    .experience-card li {
+      color: var(--muted);
+
+      margin-bottom: 8px;
+
+      padding-left: 18px;
+
+      position: relative;
+    }
+
+    .experience-card li::before {
+      content: "▹";
+
+      position: absolute;
+
+      left: 0;
+
+      color: var(--cyan);
+    }
+
+    /* =====================================================
+       PROJECTS
+    ===================================================== */
+
+    .projects-grid {
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 1.3rem;
+    }
+
+    .project-card {
+      padding: 1.8rem;
+
+      border: 1px solid var(--border);
+
+      border-radius: 20px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(15, 23, 42, 0.9),
+          rgba(15, 23, 42, 0.55)
+        );
+
+      transition: 0.3s;
+
+      display: flex;
+
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+
+      border-color: rgba(99, 102, 241, 0.4);
+
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .project-number {
+      color: var(--primary-light);
+
+      font-family: monospace;
+
+      font-size: 0.8rem;
+
+      margin-bottom: 1rem;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+
+      margin-bottom: 5px;
+    }
+
+    .project-stack {
+      color: var(--cyan);
+
+      font-size: 0.75rem;
+
+      margin-bottom: 1rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+
+      font-size: 0.88rem;
+
+      margin-bottom: 1rem;
+    }
+
+    .project-card ul {
+      margin-bottom: 1.3rem;
+    }
+
+    .project-card li {
+      color: var(--muted);
+
+      font-size: 0.84rem;
+
+      margin-bottom: 6px;
+
+      padding-left: 16px;
+
+      position: relative;
+    }
+
+    .project-card li::before {
+      content: "•";
+
+      position: absolute;
+
+      left: 0;
+
+      color: var(--cyan);
+    }
+
+    .project-link {
+      margin-top: auto;
+
+      color: var(--cyan);
+
+      font-size: 0.82rem;
+
+      font-weight: 600;
+    }
+
+    /* =====================================================
+       CONTACT
+    ===================================================== */
+
+    .contact-card {
+      text-align: center;
+
+      padding: 4rem 2rem;
+
+      border: 1px solid var(--border);
+
+      border-radius: 24px;
+
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(99, 102, 241, 0.1),
+          transparent 60%
+        );
+    }
+
+    .contact-card h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+
+      letter-spacing: -1.5px;
+
+      margin-bottom: 1rem;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+
+      max-width: 600px;
+
+      margin: auto;
+    }
+
+    .contact-links {
+      display: flex;
+
+      justify-content: center;
+
+      flex-wrap: wrap;
+
+      gap: 12px;
+
+      margin-top: 2rem;
+    }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    footer {
+      border-top: 1px solid var(--border);
+
+      padding: 2rem;
+
+      text-align: center;
+
+      color: var(--muted);
+
+      font-size: 0.8rem;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+
+        gap: 3rem;
+      }
+
+      .hero-card {
+        max-width: 600px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-top {
+        flex-direction: column;
+      }
+
+      .date {
+        white-space: normal;
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .container {
+        width: min(var(--max-width), calc(100% - 28px));
+      }
     }
   </style>
 </head>
+
 <body>
 
-<!-- ================= Banner ================= -->
-<section class="banner">
-  <div class="banner-content">
-    <div>
-      <h1>Manokar S</h1>
-      <h2>Full-Stack Developer · MERN / Angular</h2>
-      <p>
-        Results-driven developer with 2+ years of experience building scalable
-        web and desktop applications. Passionate about performance,
-        clean architecture, and modern workflows.
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+  <div class="nav-container">
+
+    <a href="#home" class="logo">
+      Manokar<span>.</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+
+      <a
+        href="mailto:manokarsingadurai@gmail.com"
+        class="nav-contact"
+      >
+        Contact
+      </a>
+    </nav>
+
+  </div>
+
+</header>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="home">
+
+  <div class="container">
+
+    <div class="hero-content">
+
+      <div>
+
+        <div class="hero-badge">
+          <span class="status-dot"></span>
+          Available for opportunities
+        </div>
+
+        <h1>
+          Manokar <span class="gradient-text">S</span>
+        </h1>
+
+        <div class="hero-role">
+          Full-Stack Developer · React · Angular · Node.js · .NET
+        </div>
+
+        <p class="hero-description">
+          Full-Stack Developer with 3 years of experience building
+          scalable and production-ready web applications.
+          I specialize in modern frontend development, backend APIs,
+          database design, authentication, and business-driven
+          application architecture.
+        </p>
+
+        <div class="hero-actions">
+
+          <a
+            href="mailto:manokarsingadurai@gmail.com"
+            class="btn btn-primary"
+          >
+            Let's Work Together
+          </a>
+
+          <a
+            href="https://github.com/Manokar1"
+            target="_blank"
+            class="btn btn-outline"
+          >
+            GitHub ↗
+          </a>
+
+          <a
+            href="https://linkedin.com/in/manokars"
+            target="_blank"
+            class="btn btn-outline"
+          >
+            LinkedIn ↗
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- Developer Code Card -->
+
+      <div class="hero-card">
+
+        <div class="code-window">
+
+          <div class="window-header">
+
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+
+          </div>
+
+          <div class="code">
+
+            <div>
+              <span class="code-key">const</span>
+              developer = {
+            </div>
+
+            <div>
+              &nbsp;&nbsp;name:
+              <span class="code-string">"Manokar S"</span>,
+            </div>
+
+            <div>
+              &nbsp;&nbsp;role:
+              <span class="code-string">
+                "Full-Stack Developer"
+              </span>,
+            </div>
+
+            <div>
+              &nbsp;&nbsp;experience:
+              <span class="code-value">3</span>,
+            </div>
+
+            <div>
+              &nbsp;&nbsp;frontend:
+              <span class="code-string">
+                ["React", "Angular"]
+              </span>,
+            </div>
+
+            <div>
+              &nbsp;&nbsp;backend:
+              <span class="code-string">
+                ["Node.js", ".NET Core"]
+              </span>,
+            </div>
+
+            <div>
+              &nbsp;&nbsp;database:
+              <span class="code-string">
+                ["MySQL", "MongoDB"]
+              </span>
+            </div>
+
+            <div>};</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section class="section" id="about">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div class="section-label">
+        About Me
+      </div>
+
+      <h2 class="section-title">
+        Building reliable products from frontend to backend.
+      </h2>
+
+      <p class="section-description">
+        I enjoy solving real-world business problems through clean,
+        scalable and maintainable software architecture.
       </p>
 
-      <div class="banner-actions">
-        <a class="btn btn-primary" href="mailto:manokarsingadurai@gmail.com">Hire Me</a>
-        <a class="btn btn-outline" href="https://github.com/Manokar1" target="_blank">GitHub</a>
-        <a class="btn btn-outline" href="https://linkedin.com/in/manokars" target="_blank">LinkedIn</a>
+    </div>
+
+
+    <div class="about-grid">
+
+      <div class="about-card">
+
+        <p>
+          Full-Stack Developer with 3 years of professional experience
+          developing production-ready applications using React.js,
+          Angular, Node.js and .NET Core.
+        </p>
+
+        <p>
+          Experienced in designing responsive interfaces, developing
+          RESTful APIs, implementing authentication and authorization,
+          and working with relational and NoSQL databases.
+        </p>
+
+        <p>
+          I focus on writing maintainable code, improving application
+          performance and delivering solutions that align with
+          business requirements.
+        </p>
+
       </div>
-    </div>
 
-    <div>
-      <div class="card">
-        📞 +91 9344619384<br />
-        ✉ manokarsingadurai@gmail.com<br /><br />
-        📍 India<br />
-        💼 Full-Stack Developer
+
+      <div class="stats">
+
+        <div class="stat">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">
+            Years Experience
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-number">4+</div>
+          <div class="stat-label">
+            Production Projects
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-number">MERN</div>
+          <div class="stat-label">
+            Full-Stack Development
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-number">.NET</div>
+          <div class="stat-label">
+            Backend Development
+          </div>
+        </div>
+
       </div>
+
     </div>
+
   </div>
+
 </section>
 
-<!-- ================= About ================= -->
-<section class="container">
-  <h3 class="section-title">About Me</h3>
-  <div class="card">
-    Full-stack developer focused on building efficient, user-friendly web and
-    desktop applications. Experienced in delivering high-performance,
-    production-ready solutions across platforms.
-  </div>
-</section>
 
-<!-- ================= Experience ================= -->
-<section class="container">
-  <h3 class="section-title">Experience</h3>
-  <div class="card">
-    <div class="job-title">STEDAXIS — Full-Stack Developer</div>
-    <div class="job-meta">July 2023 – Present</div>
-    <ul>
-      <li>Built scalable apps using React.js, Angular, Node.js, and Django.</li>
-      <li>Designed responsive and accessible UI components.</li>
-      <li>Developed secure RESTful APIs and optimized MongoDB/MySQL.</li>
-      <li>Created desktop automation tools using WPF (C#) and Tkinter.</li>
-    </ul>
-  </div>
-</section>
+<!-- =====================================================
+     SKILLS
+===================================================== -->
 
-<!-- ================= Skills ================= -->
-<section class="container">
-  <h3 class="section-title">Skills</h3>
-  <div class="card">
-    <div class="skills">
-      <span class="skill">React.js</span>
-      <span class="skill">Angular</span>
-      <span class="skill">Node.js</span>
-      <span class="skill">Express.js</span>
-      <span class="skill">Django</span>
-      <span class="skill">MongoDB</span>
-      <span class="skill">MySQL</span>
-      <span class="skill">Python</span>
-      <span class="skill">C# (.NET)</span>
-      <span class="skill">PHP</span>
-      <span class="skill">Material UI</span>
-      <span class="skill">Git / GitHub</span>
-      <span class="skill">Razorpay</span>
-      <span class="skill">REST APIs</span>
+<section class="section" id="skills">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div class="section-label">
+        Technical Skills
+      </div>
+
+      <h2 class="section-title">
+        Technologies I work with.
+      </h2>
+
     </div>
+
+
+    <div class="skills-grid">
+
+
+      <!-- Frontend -->
+
+      <div class="skill-category">
+
+        <h4>Frontend Development</h4>
+
+        <div class="skill-list">
+
+          <span class="skill">React.js</span>
+          <span class="skill">Redux Toolkit</span>
+          <span class="skill">Angular</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">TypeScript</span>
+          <span class="skill">HTML5</span>
+          <span class="skill">CSS3</span>
+          <span class="skill">Material UI</span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Backend -->
+
+      <div class="skill-category">
+
+        <h4>Backend Development</h4>
+
+        <div class="skill-list">
+
+          <span class="skill">Node.js</span>
+          <span class="skill">Express.js</span>
+          <span class="skill">.NET Core</span>
+          <span class="skill">Entity Framework</span>
+          <span class="skill">REST APIs</span>
+          <span class="skill">Mongoose</span>
+          <span class="skill">Prisma ORM</span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Database -->
+
+      <div class="skill-category">
+
+        <h4>Database</h4>
+
+        <div class="skill-list">
+
+          <span class="skill">MySQL</span>
+          <span class="skill">MongoDB</span>
+          <span class="skill">Database Design</span>
+          <span class="skill">Query Optimization</span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Security -->
+
+      <div class="skill-category">
+
+        <h4>Security & Architecture</h4>
+
+        <div class="skill-list">
+
+          <span class="skill">JWT</span>
+          <span class="skill">RBAC</span>
+          <span class="skill">Authentication</span>
+          <span class="skill">Authorization</span>
+          <span class="skill">Client-Server Architecture</span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Tools -->
+
+      <div class="skill-category">
+
+        <h4>Tools & Development</h4>
+
+        <div class="skill-list">
+
+          <span class="skill">Git</span>
+          <span class="skill">GitHub</span>
+          <span class="skill">Postman</span>
+          <span class="skill">VS Code</span>
+          <span class="skill">Visual Studio</span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Other -->
+
+      <div class="skill-category">
+
+        <h4>Integrations & Desktop</h4>
+
+        <div class="skill-list">
+
+          <span class="skill">Twilio</span>
+          <span class="skill">WPF</span>
+          <span class="skill">C#</span>
+          <span class="skill">Tkinter</span>
+          <span class="skill">Python</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
   </div>
+
 </section>
 
-<!-- ================= Projects ================= -->
-<section class="container">
-  <h3 class="section-title">Projects</h3>
 
-  <div class="card">
-    <strong>Once Upon a Legacy — Photobook Builder</strong><br />
-    <small style="color:var(--muted)">React, Node.js, Express, MongoDB</small>
-    <ul>
-      <li>Drag-and-drop photobook editor with real-time editing.</li>
-      <li>Dynamic page management, collaboration, and auto-save.</li>
-      <li>Integrated Razorpay payments and JWT authentication.</li>
-    </ul>
+<!-- =====================================================
+     EXPERIENCE
+===================================================== -->
+
+<section class="section" id="experience">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div class="section-label">
+        Career
+      </div>
+
+      <h2 class="section-title">
+        Professional Experience
+      </h2>
+
+    </div>
+
+
+    <div class="timeline">
+
+
+      <!-- PAYFX -->
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot"></div>
+
+        <div class="experience-card">
+
+          <div class="experience-top">
+
+            <div>
+
+              <div class="company">
+                PayFX Global
+              </div>
+
+              <div class="role">
+                Full-Stack Developer
+              </div>
+
+            </div>
+
+            <div class="date">
+              April 2026 – Present
+            </div>
+
+          </div>
+
+          <ul>
+
+            <li>
+              Developing scalable business applications using
+              React.js, Node.js, Express.js, Prisma and MySQL.
+            </li>
+
+            <li>
+              Building reusable and responsive UI components
+              with a focus on usability and performance.
+            </li>
+
+            <li>
+              Developing secure RESTful APIs with authentication,
+              authorization and role-based access control.
+            </li>
+
+            <li>
+              Designing database structures and workflows for
+              complex business operations.
+            </li>
+
+            <li>
+              Implementing automated workflows, notifications,
+              reporting and operational dashboards.
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+
+      <!-- STEDAXIS -->
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot"></div>
+
+        <div class="experience-card">
+
+          <div class="experience-top">
+
+            <div>
+
+              <div class="company">
+                STEDAXIS
+              </div>
+
+              <div class="role">
+                Full-Stack Developer
+              </div>
+
+            </div>
+
+            <div class="date">
+              July 2023 – March 2026
+            </div>
+
+          </div>
+
+          <ul>
+
+            <li>
+              Developed and maintained production applications
+              using React.js, Angular, Node.js and ASP.NET Core.
+            </li>
+
+            <li>
+              Built responsive and reusable UI components with
+              emphasis on performance and cross-browser compatibility.
+            </li>
+
+            <li>
+              Developed and integrated secure RESTful APIs for
+              efficient client-server communication.
+            </li>
+
+            <li>
+              Managed MongoDB and MySQL databases while focusing
+              on performance and data integrity.
+            </li>
+
+            <li>
+              Created internal automation tools using WPF (C#)
+              and Tkinter (Python).
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
   </div>
 
-  <div class="card">
-    <strong>Material Admin Dashboard</strong><br />
-    <small style="color:var(--muted)">React, Node.js, MongoDB</small>
-    <ul>
-      <li>Modular admin dashboard using React + Material UI.</li>
-      <li>Secure APIs with JWT and role-based access control.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <strong>Football Tournament Management Platform</strong><br />
-    <small style="color:var(--muted)">Angular, Node.js, MongoDB</small>
-    <ul>
-      <li>Responsive platform for tournaments, teams, and results.</li>
-      <li>Admin panels with real-time schedules and secure access.</li>
-    </ul>
-  </div>
 </section>
+
+
+<!-- =====================================================
+     PROJECTS
+===================================================== -->
+
+<section class="section" id="projects">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div class="section-label">
+        Selected Work
+      </div>
+
+      <h2 class="section-title">
+        Projects I've worked on.
+      </h2>
+
+      <p class="section-description">
+        A selection of full-stack applications covering CRM,
+        e-commerce, tournament management and collaborative
+        content creation.
+      </p>
+
+    </div>
+
+
+    <div class="projects-grid">
+
+
+      <!-- PAYFX CRM -->
+
+      <div class="project-card">
+
+        <div class="project-number">
+          01 / CRM
+        </div>
+
+        <h3 class="project-title">
+          PayFX CRM
+        </h3>
+
+        <div class="project-stack">
+          React.js · Node.js · Express.js · Prisma · MySQL
+        </div>
+
+        <p>
+          Enterprise CRM and operations platform supporting
+          multiple departments and complex business workflows.
+        </p>
+
+        <ul>
+
+          <li>
+            Built workflows for IT, HR, Sales, Accounts,
+            Remittance and Business Analysis teams.
+          </li>
+
+          <li>
+            Implemented hierarchical RBAC with dynamic
+            permissions and data visibility.
+          </li>
+
+          <li>
+            Designed MySQL data models using Prisma ORM.
+          </li>
+
+          <li>
+            Developed automated CRON jobs for delayed tasks,
+            recurring activities and daily reporting.
+          </li>
+
+          <li>
+            Implemented audit logging, notifications and
+            performance dashboards.
+          </li>
+
+        </ul>
+
+        <a
+          href="https://www.payfx.in/login"
+          target="_blank"
+          class="project-link"
+        >
+          View Project ↗
+        </a>
+
+      </div>
+
+
+      <!-- ONCE UPON A LEGACY -->
+
+      <div class="project-card">
+
+        <div class="project-number">
+          02 / E-COMMERCE
+        </div>
+
+        <h3 class="project-title">
+          Once Upon a Legacy — Photobook Builder
+        </h3>
+
+        <div class="project-stack">
+          Angular · .NET Core · MySQL
+        </div>
+
+        <p>
+          Collaborative photobook creation and e-commerce
+          platform with an interactive visual editor.
+        </p>
+
+        <ul>
+
+          <li>
+            Developed drag-and-drop editing with multi-frame
+            layouts, clipart and text editing.
+          </li>
+
+          <li>
+            Built dynamic page management with 15+ layout
+            templates and thumbnail navigation.
+          </li>
+
+          <li>
+            Developed secure .NET Core REST APIs with JWT
+            and role-based access control.
+          </li>
+
+          <li>
+            Implemented shopping cart, checkout, dynamic
+            pricing and payment workflows.
+          </li>
+
+          <li>
+            Built admin functionality for users, books,
+            orders, payments and analytics.
+          </li>
+
+        </ul>
+
+        <a
+          href="https://oual.srv860130.hstgr.cloud/"
+          target="_blank"
+          class="project-link"
+        >
+          View Project ↗
+        </a>
+
+      </div>
+
+
+      <!-- FOOTBALL -->
+
+      <div class="project-card">
+
+        <div class="project-number">
+          03 / SPORTS PLATFORM
+        </div>
+
+        <h3 class="project-title">
+          Football Tournament Management Platform
+        </h3>
+
+        <div class="project-stack">
+          Angular · Node.js · Express.js · MySQL
+        </div>
+
+        <p>
+          Tournament management platform for organizing teams,
+          players, fixtures, matches and tournament standings.
+        </p>
+
+        <ul>
+
+          <li>
+            Developed player profiles, team formation,
+            registration and match scheduling.
+          </li>
+
+          <li>
+            Built admin and organizer dashboards for fixtures,
+            scores, standings and tournament brackets.
+          </li>
+
+          <li>
+            Developed RESTful APIs using Node.js and Express.js.
+          </li>
+
+          <li>
+            Implemented JWT authentication and RBAC.
+          </li>
+
+          <li>
+            Optimized database operations and ensured
+            mobile and cross-browser compatibility.
+          </li>
+
+        </ul>
+
+      </div>
+
+
+      <!-- OTHER -->
+
+      <div class="project-card">
+
+        <div class="project-number">
+          04 / WEB APPLICATION
+        </div>
+
+        <h3 class="project-title">
+          Business & Admin Applications
+        </h3>
+
+        <div class="project-stack">
+          React.js · Angular · Node.js · MongoDB · MySQL
+        </div>
+
+        <p>
+          Developed modular business applications and
+          administration dashboards for internal workflows.
+        </p>
+
+        <ul>
+
+          <li>
+            Built reusable React and Angular components.
+          </li>
+
+          <li>
+            Developed REST APIs and integrated frontend
+            applications with backend services.
+          </li>
+
+          <li>
+            Implemented JWT authentication and RBAC.
+          </li>
+
+          <li>
+            Worked with MongoDB and MySQL data models.
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section class="section" id="contact">
+
+  <div class="container">
+
+    <div class="contact-card">
+
+      <div class="section-label">
+        Get In Touch
+      </div>
+
+      <h2>
+        Let's build something great.
+      </h2>
+
+      <p>
+        I'm open to discussing full-stack development,
+        software engineering and new opportunities.
+      </p>
+
+      <div class="contact-links">
+
+        <a
+          href="mailto:manokarsingadurai@gmail.com"
+          class="btn btn-primary"
+        >
+          Email Me
+        </a>
+
+        <a
+          href="tel:+919344619384"
+          class="btn btn-outline"
+        >
+          +91 9344619384
+        </a>
+
+        <a
+          href="https://linkedin.com/in/manokars"
+          target="_blank"
+          class="btn btn-outline"
+        >
+          LinkedIn ↗
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
 
 <footer>
-  © <span id="year"></span> Manokar S · Full-Stack Developer
+
+  © <span id="year"></span> Manokar S.
+  Full-Stack Developer.
+
 </footer>
 
+
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
 </script>
 
 </body>
